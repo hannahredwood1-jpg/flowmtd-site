@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLOWMTD Trading</title>
+<meta name="description" content="FLOWMTD Trading is being rebuilt as a trading education platform for NQ futures. Coming soon.">
+<meta name="theme-color" content="#070707">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&amp;family=Manrope:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+/* One dark look on purpose, like the old site: black stage, white heavy type, orange as the signal.
+   Layout: one centred column on a single screen, a faint grid behind it, a footer line pinned to the bottom. */
+:root{--ink:#070707;--surface:#0f0f0f;--line:#222;--line-2:#333;--fg:#f5f5f5;--fg-2:#b5b5b5;--fg-3:#8f8f8f;--o:#ff6b00;
+ --f-display:"Archivo","Arial Black","Helvetica Neue",sans-serif;--f-body:"Manrope",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;min-height:100vh;background:var(--ink);color:var(--fg);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+ padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(900px 520px at 50% 38%,rgba(255,107,0,.14),transparent 65%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/56px 56px;
+ -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+header,main,footer{position:relative;width:100%;max-width:1100px;margin:0 auto}
+header{padding-top:max(28px,env(safe-area-inset-top,0px))}
+.logo{display:inline-flex;align-items:baseline;gap:10px;font-family:var(--f-display);font-weight:900;font-size:24px;letter-spacing:.01em}
+.logo .o{color:var(--o)}
+.logo i{font:500 11px var(--f-mono);letter-spacing:.2em;color:var(--fg-3);font-style:normal}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:56px}
+.pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:7px 14px;border:1px solid var(--line-2);border-radius:99px;background:rgba(15,15,15,.7);font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 0 rgba(255,107,0,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,0,.6)}70%{box-shadow:0 0 0 12px rgba(255,107,0,0)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0)}}
+h1{margin:22px 0 0;font-family:var(--f-display);font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:.92;font-size:clamp(46px,9vw,112px);text-wrap:balance}
+h1 .o{color:var(--o)}
+.lead{margin:26px 0 0;max-width:620px;color:var(--fg-2);font-size:clamp(16px,2vw,19px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2)}
+.wwr{max-width:640px;margin-top:34px;align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:18px 22px;border:1px solid var(--line-2);border-radius:12px;background:rgba(15,15,15,.78)}
+.wwr[hidden]{display:none}
+.wwr .k{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+.wwr .v{font-family:var(--f-display);font-weight:900;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--o)}
+.wwr .s{font:500 13px var(--f-mono);color:var(--fg-2);letter-spacing:.04em}
+.wwr .d{flex-basis:100%;margin:2px 0 0;color:var(--fg-3);font-size:12px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;background:var(--o);color:#160a00;font:800 15px var(--f-body);transition:transform .15s,background .15s}
+.btn:hover{background:#ff8226;transform:translateY(-2px)}
+.note{color:var(--fg-3);font-size:14px;max-width:34ch}
+footer{padding-block:22px max(24px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--fg-3);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:560px){.btn{width:100%;justify-content:center}.note{max-width:none}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/" aria-label="FLOWMTD Trading"><span><span class="o">F</span>LOWMTD</span><i>TRADING</i></a>
+</header>
+
+<main>
+  <div class="pill"><span class="dot" aria-hidden="true"></span>Rebuilding</div>
+  <h1>Something new<br>is <span class="o">coming soon.</span></h1>
+  <p class="lead">FLOWMTD is being rebuilt as a trading education platform for NQ futures: a trading school, practice, a journal and tools, all in one place.</p>
+  <ul class="tags" aria-label="What is coming">
+    <li>Trading School</li><li>Practice</li><li>Journal</li><li>Daily Levels</li>
+  </ul>
+  <div class="wwr" id="wwr" hidden aria-live="polite">
+    <div><div class="k" id="wwr-k">Weekly win rate</div><div class="v" id="wwr-v"></div></div>
+    <div class="s" id="wwr-s"></div>
+    <p class="d">Based on FLOWMTD signal results entered this week. Past results do not guarantee future results.</p>
+  </div>
+  <div class="cta">
+    <a class="btn" href="https://hub.flowmtd.com">Student login <span aria-hidden="true">→</span></a>
+    <p class="note">Already a student? Your FLOWHUB account works as usual.</p>
+  </div>
+</main>
+
+<footer>
+  <span>© FLOWMTD Trading</span>
+  <span>Educational content only, not financial advice. Trading futures involves substantial risk of loss.</span>
+</footer>
+<script>
+(function(){
+  // Weekly win rate, worked out by FLOWHUB from the signal results entered in the back end. If it can't load, the card stays hidden.
+  fetch("https://geezsnswiltomzlxhias.supabase.co/functions/v1/flowhub/public/weekly-win-rate",{headers:{Accept:"application/json"}}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    var w=d&&d.current; if(!w)return;
+    document.getElementById("wwr-k").textContent="Weekly win rate";
+    document.getElementById("wwr-v").textContent=w.rate==null?"\u2014":Math.round(w.rate*100)+"%";
+    document.getElementById("wwr-s").textContent=(w.rate==null?"No results entered yet":w.wins+"W \u00b7 "+w.losses+"L"+(w.breakeven?" ("+w.breakeven+" BE)":""))+" \u00b7 "+w.label;
+    document.getElementById("wwr").hidden=false;
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
